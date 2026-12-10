@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>model-delivery-registry</Name>
+  <Repository>ghcr.io/model-delivery/registry:latest</Repository>
+  <Registry>https://github.com/model-delivery/registry/pkgs/container/registry</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell/>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/model-delivery/registry/issues</Support>
+  <Project>https://model.delivery</Project>
+  <ReadMe>https://github.com/model-delivery/registry#readme</ReadMe>
+  <Overview>A self-hosted registry and Hugging Face mirror for AI models and datasets. Mirror repositories from Hugging Face once, or let the registry fetch them the first time they are asked for, then serve them from this server to the tools you already use (huggingface_hub, transformers, the hf command line, load_dataset) by setting HF_ENDPOINT to this container's address. Every file is checked against its published digest. The web UI lists what is stored. On first start the admin token is printed to the container's log: open the log to copy it. Model files are large: point the Data path at a share with room for them.</Overview>
+  <Category>AI: Tools:Utilities Network:Other</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/model-delivery/unraid-templates/main/model-delivery-registry.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/model-delivery/unraid-templates/main/icon.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Web UI and API port" Target="8080" Default="8080" Mode="tcp" Description="The port for the web UI, the Hugging Face compatible API and the registry's own API. Set HF_ENDPOINT to http://[server address]:[this port] on the machines that download." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/model-delivery-registry" Mode="rw" Description="Where the registry keeps model files, its database and backups. Model files are large; choose a share with room for them. The folder must be writable by user 99 (nobody), group 100 (users), which is how Unraid creates it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/model-delivery-registry</Config>
+  <Config Name="Fetch on demand (pull-through)" Target="REGISTRY_PULL_THROUGH" Default="false|true" Mode="" Description="true: a model or dataset that is not stored yet is fetched from Hugging Face the first time a client asks for it, and kept. false: only what you mirror with modelctl is served. With true and open downloads, anyone who can reach this port can make the registry fetch and store any public model." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="Require a token to download" Target="REGISTRY_REQUIRE_AUTH" Default="false|true" Mode="" Description="false: anyone who can reach this port can download and browse; only changes need a token. true: downloads and the web UI need a token too." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="Hugging Face token" Target="REGISTRY_UPSTREAM_TOKEN" Default="" Mode="" Description="Optional. A Hugging Face access token, for private and gated repositories. It is sent to the upstream only." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Check followed repositories every" Target="REGISTRY_SYNC_INTERVAL" Default="0" Mode="" Description="How often to check repositories you follow (modelctl mirror --follow) for newer revisions, such as 1h or 24h. 0 turns the schedule off. The minimum is 5m." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Upstream" Target="REGISTRY_UPSTREAM" Default="https://huggingface.co" Mode="" Description="Where models are mirrored from. More than one address, separated by commas, are tried in order." Type="Variable" Display="advanced" Required="false" Mask="false">https://huggingface.co</Config>
+  <Config Name="Admin token" Target="REGISTRY_ADMIN_TOKEN" Default="" Mode="" Description="Optional. Use this admin token instead of the one the registry generates and prints on first start. At least 32 characters." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>
