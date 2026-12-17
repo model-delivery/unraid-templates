@@ -41,7 +41,7 @@ takes it from there.
 | Admin token | generated | Advanced. |
 
 Every other setting in the
-[registry's configuration table](https://github.com/model-delivery/registry#configuration)
+[registry's configuration reference](https://github.com/model-delivery/registry/blob/main/docs/configuration.md)
 can be added as a variable.
 
 ## Two things to know
