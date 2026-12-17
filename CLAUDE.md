@@ -8,7 +8,8 @@ The Unraid Community Applications template for the Model Delivery registry
 
 - **What the template says must be true of the registry's latest release**:
   each variable's name, default and description is checked against the
-  configuration table in the registry's README when it is added or changed.
+  registry's configuration reference (`docs/configuration.md`) when it is
+  added or changed.
   The template uses the `latest` image tag, so it needs no change per
   release unless a setting it names changes.
 - **`--user 99:100` stays in Extra Parameters.** The image runs as a
