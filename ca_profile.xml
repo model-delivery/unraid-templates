@@ -1,0 +1,7 @@
+<CommunityApplications>
+  <Profile>
+    Model Delivery is a free, open-source (Apache-2.0) self-hosted registry and Hugging Face mirror for AI models and datasets. This repository contains its Unraid Community Applications template. Support and issues: https://github.com/model-delivery/registry/issues
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/model-delivery/unraid-templates/main/icon.png</Icon>
+  <WebPage>https://model.delivery</WebPage>
+</CommunityApplications>
